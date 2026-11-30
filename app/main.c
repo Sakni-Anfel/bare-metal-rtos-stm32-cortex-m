@@ -21,7 +21,21 @@
 #include "gpio.h"
 #include "rcc.h"
 #include "systick.h"
-#include "systick.h"
+#include "TCB.h"
+#include <stddef.h>
+#include "Schedular.h"
+
+static  __attribute__((aligned(8))) uint8_t  stack_task1[256];
+static  __attribute__((aligned(8))) uint8_t  stack_task2[256];
+//static  __attribute__((aligned(8))) uint8_t  stack_task3[256];
+
+volatile uint32_t counter_task1;
+volatile uint32_t counter_task2;
+//volatile uint32_t counter_task3;
+
+void task1(void* arg);
+void task2(void* arg);
+//void task3(void* arg);
 
 int main(void)
 {sysclock();
@@ -30,13 +44,35 @@ int main(void)
 		OTYPER_PUSHPULL,
 		OSPEEDR_LOW,
 		PUPDR_NO );
-systick_init(8000000 , 15);
+	GPIO_int(GPIOA,
+			PIN_6, MODER_OUTPUT,
+			OTYPER_PUSHPULL,
+			OSPEEDR_LOW,
+			PUPDR_NO );
+	GPIO_int(GPIOA,
+			PIN_7, MODER_OUTPUT,
+			OTYPER_PUSHPULL,
+			OSPEEDR_LOW,
+			PUPDR_NO );
+/*task_create (taskfunction_t task ,
+const char * const name,
+uint8_t priority,
+uint16_t stacksize,
+uint8_t *stack_start,
+void * parametre )*/
+
+int32_t task1_create =task_create (task1,"task1",1,256,stack_task1,NULL);
+int32_t task2_create = task_create (task2,"task2",2,256,stack_task2,NULL);
+//int32_t task3_create = task_create (task3,"task3",3,256,stack_task3,NULL);
+
+ (void)task1_create;
+ (void)task2_create;
+ //(void)task3_create;
+ shcedular();
 
 	while(1){
 
-		/*GPIO_Write(GPIOA ,
-				PIN_5,
-				PIN_STATE_SET);
+		/*
 
 		systick_delay(500);
 		GPIO_Write(GPIOA ,
@@ -44,6 +80,30 @@ systick_init(8000000 , 15);
 						PIN_STATE_RESET);
 		systick_delay(500);
 */
-
 	}
+
+
 }
+void task1(void* arg){
+
+		while(1){
+			GPIO_Toggle(GPIOA ,PIN_5);
+
+		}
+	}
+
+	void task2(void* arg){
+
+		while(1){
+			GPIO_Toggle(GPIOA ,PIN_6);
+
+		}
+	}
+	/*void task3(void* arg){
+
+			while(1){
+				GPIO_Toggle(GPIOA ,PIN_7);
+
+			}
+		}
+*/

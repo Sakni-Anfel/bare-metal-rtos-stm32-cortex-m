@@ -9,7 +9,7 @@
 #define SOURCES_DRIVERS_INC_SYSTICK_H_
 
 #include <stdint.h>
-
+#include "scb.h"
 #include "base.h"
 typedef struct {
 
@@ -28,6 +28,6 @@ typedef struct {
 #define SYSTICK		0
 
 void systick_delay(uint32_t delay);
-void systick_init(uint32_t tick , uint8_t priority);
+void systick_init(uint32_t tick , uint32_t priority);
 void SysTick_Handler(void);
 #endif /* SOURCES_DRIVERS_INC_SYSTICK_H_ */

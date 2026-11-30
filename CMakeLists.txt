@@ -45,7 +45,6 @@ set (MFLOAT_ABI               "")
 set (RUNTIME_LIBRARY          "--specs=nano.specs")
 set (RUNTIME_LIBRARY_SYSCALLS "--specs=nosys.specs")
 
-
 set (PROJECT_SOURCES
 	# LIST SOURCE FILES HERE
 	Startup/startup_stm32f401retx.s
@@ -57,6 +56,10 @@ set (PROJECT_SOURCES
 	Core/Src/systick.c
 	Core/Src/nvic.c
 	Core/Src/scb.c
+	Core/Src/pendSV.s
+	Core/Src/task.c
+	Core/Src/Schedular.c
+	
 	
 	)
 
@@ -89,6 +92,7 @@ endif()
 add_compile_definitions (${PROJECT_DEFINES})
 include_directories (${INC})
 
+set (CMAKE_ASM_FLAGS "${CMAKE_C_FLAGS}")
 set (CMAKE_EXECUTABLE_SUFFIX ".elf")
 set (CMAKE_STATIC_LIBRARY_SUFFIX ".a")
 set (CMAKE_C_FLAGS "${MCPU} -std=gnu11 ${MFPU} ${MFLOAT_ABI} ${RUNTIME_LIBRARY} -mthumb -Wall -Werror")

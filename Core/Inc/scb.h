@@ -24,14 +24,17 @@ volatile uint32_t SHPR3;
 volatile uint32_t SHCSR;
 volatile uint32_t CFSR;
 volatile uint32_t HFSR;
-volatile uint32_t reserved11;
-volatile uint32_t MMAR;
+volatile uint32_t DFSR;
+volatile uint32_t MMFAR;
 volatile uint32_t BFAR;
 volatile uint32_t AFSR;
 
 }Typedef_SCB;
+#define SCB_EXC_PENDSV		2
+#define SCB_EXC_SYSTICK		1
+#define SCB_EXC_SVC			0
 #define SCB ((Typedef_SCB *)SCB_base)
 void SCB_pendSV(void);
-void SCB_priority(uint32_t exception , uint8_t priority);
+void SCB_priority(uint32_t exception , uint32_t priority);
 void SCB_priorityGroup(uint32_t pr_grp);
 #endif /* CORE_BSP_DRIVERS_INC_SCB_H_ */
