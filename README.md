@@ -25,6 +25,7 @@ Working: preemptive round-robin scheduling of unprivileged tasks, verified in GD
 
 - Two tasks that increment separate counters, checked in GDB: both counters keep growing, and the TCB and the 16-word initial stack frame were checked for each task.
 - Logic analyzer (Saleae): task 1 on PA5 and task 2 on PA6 toggle alternately, and PA7 gives a pulse while `PendSV` runs. **Measured context switch: about 5.5 µs (about 88 cycles at 16 MHz).**
+<img width="1009" height="415" alt="image" src="https://github.com/user-attachments/assets/24f14f5d-92c5-4bfd-aad8-61af95f3efdb" />
 
 ## Project layout
 
